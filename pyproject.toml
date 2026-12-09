@@ -1,0 +1,58 @@
+[project]
+name = "retrieval-bench"
+version = "0.1.0"
+description = "Reproducible benchmark of BM25, dense, hybrid and reranked retrieval on BEIR."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pyyaml",
+    "requests",
+    "tqdm",
+    "bm25s[core]",
+    "sentence-transformers",
+    "torch",
+]
+
+[project.scripts]
+retrieval-bench = "retrieval_bench.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "types-pyyaml",
+    "types-requests",
+    "pytrec-eval-terrier",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/retrieval_bench"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

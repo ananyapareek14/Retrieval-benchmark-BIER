@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.cache/
+results/*
+!results/latest.md
+!results/summary.png
+!results/.gitkeep
