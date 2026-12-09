@@ -131,8 +131,8 @@ Caveat: inference is near-deterministic, so seed spread will mostly reflect GPU 
 
 | Item | Value | Source |
 |---|---|---|
-| SciFact (`scifact`) | corpus ~5.2K (5,183 per BEIR paper, unverified exactly, verify in M2); test queries 300; test qrels 339 (BEIR resources paper); train queries 809 in ir_datasets | [ir-datasets beir](https://ir-datasets.com/beir.html), [BEIR README](https://github.com/beir-cellar/beir), [arXiv 2306.07471](https://arxiv.org/pdf/2306.07471) |
-| FiQA-2018 (`fiqa`) | corpus ~57-58K (57,638 per BEIR paper, unverified); test 648 queries, dev 500, train ~5.5K; test qrels 1,706 (unverified, verify in M2) | [ir-datasets beir](https://ir-datasets.com/beir.html), [BEIR README](https://github.com/beir-cellar/beir) |
+| SciFact (`scifact`) | **Verified in M2 from the md5-checked zip:** corpus 5,183; test 300 queries / 339 qrels; train 809 queries / 919 qrels (all labels positive) | [ir-datasets beir](https://ir-datasets.com/beir.html), [BEIR README](https://github.com/beir-cellar/beir), [arXiv 2306.07471](https://arxiv.org/pdf/2306.07471) |
+| FiQA-2018 (`fiqa`) | **Verified in M2 from the md5-checked zip:** corpus 57,638; test 648 queries / 1,706 qrels; dev 500 queries / 1,238 qrels (all labels positive) | [ir-datasets beir](https://ir-datasets.com/beir.html), [BEIR README](https://github.com/beir-cellar/beir) |
 | Dataset license | HF cards list `cc-by-sa-4.0` for BeIR/scifact and BeIR/fiqa. Upstream licenses may differ (unverified) | [HF BeIR/scifact](https://huggingface.co/datasets/BeIR/scifact), [HF BeIR/fiqa](https://huggingface.co/datasets/BeIR/fiqa) |
 | Download hosts | BEIR zips with md5: scifact `5f7d1de60b170fc8027bb7898e2efca1`, fiqa `17918ed23cd04fb15047f73e6c3bd9d9`; ir_datasets IDs `beir/scifact/test`, `beir/fiqa/test` | BEIR README; ir-datasets |
 | Packages | `beir` 2.2.0 (2025-06-04, Apache-2.0); `ir_datasets` 0.6.3; `bm25s` 0.3.17; `pytrec-eval-terrier` 0.5.11 (all to be pinned in M1) | PyPI JSON API |

@@ -1,0 +1,12 @@
+dataset:
+  name: fiqa
+  url: https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/fiqa.zip
+  md5: 17918ed23cd04fb15047f73e6c3bd9d9  # from the BEIR README
+  eval_split: test    # reported
+  tune_split: dev     # tune here, never on test
+
+cache_dir: .cache
+metrics:
+  ndcg: 10
+  recall: 100
+  mrr: 10

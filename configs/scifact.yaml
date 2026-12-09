@@ -1,0 +1,12 @@
+dataset:
+  name: scifact
+  url: https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip
+  md5: 5f7d1de60b170fc8027bb7898e2efca1  # from the BEIR README
+  eval_split: test    # reported
+  tune_split: train   # SciFact has no dev split; tune here, never on test
+
+cache_dir: .cache
+metrics:
+  ndcg: 10
+  recall: 100
+  mrr: 10
