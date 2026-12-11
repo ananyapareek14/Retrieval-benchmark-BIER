@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from collections.abc import Mapping
+from typing import Any
 
 from retrieval_bench.data import Doc
 
@@ -20,3 +21,7 @@ class Retriever(ABC):
     @abstractmethod
     def search(self, queries: Mapping[str, str], k: int) -> SearchResults:
         """Return up to k (doc_id, score) pairs per query id, best first."""
+
+    def index_info(self) -> dict[str, Any]:
+        """Optional facts about the last index() call (e.g. cache hit) for run.json."""
+        return {}

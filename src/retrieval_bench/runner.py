@@ -81,7 +81,7 @@ def run_one(
     split = bench.dataset.eval_split
     data = load_dataset(bench.dataset, split, bench.cache_dir)
 
-    retriever = build_retriever(method)
+    retriever = build_retriever(method, bench.dataset.name, bench.cache_dir)
     start = time.perf_counter()
     retriever.index(data.corpus)
     index_s = time.perf_counter() - start
@@ -117,6 +117,7 @@ def run_one(
         "num_queries": result.num_queries,
         "scores": result.scores,
         "index_time_s": index_s,
+        "index_info": retriever.index_info(),
         "query_latency": summarize_ms(latencies),
         "latency_note": "one query per call after one untimed warm-up query",
     }
