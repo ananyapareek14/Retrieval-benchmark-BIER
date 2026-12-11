@@ -1,0 +1,14 @@
+method:
+  name: hybrid_rrf
+  type: hybrid
+  params:
+    children: [bm25.yaml, dense.yaml]   # resolved relative to this folder
+    rrf_k: 60          # used when no tuning grid is given
+    weights: [1.0, 1.0]   # [bm25, dense]
+    depth: 100         # candidates taken from each child
+# Grid searched on the dataset's tune_split only (SciFact: train, FiQA: dev).
+# The first value of each list is the default and wins ties.
+tune:
+  rrf_k: [60, 10, 30, 100]
+  weights: [[1.0, 1.0], [1.0, 2.0], [2.0, 1.0], [1.0, 3.0], [3.0, 1.0]]
+seeds: [0, 1, 2]

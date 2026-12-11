@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +32,7 @@ class MethodConfig:
     type: str
     params: dict[str, Any]
     seeds: list[int]
+    tune: dict[str, Any] = field(default_factory=dict)  # fusion grid; tuned on tune split
 
 
 def _require(section: dict[str, Any], key: str, where: str) -> Any:
@@ -76,9 +77,20 @@ def load_method_config(path: str | Path) -> MethodConfig:
     seeds = [int(s) for s in _require(raw, "seeds", str(path))]
     if not seeds:
         raise ValueError(f"{path}: 'seeds' must not be empty")
+    params = dict(method.get("params") or {})
+    if "children" in params:  # file names (relative to this file) -> resolved child configs
+        params["children"] = [_resolve_child(c, path.parent) for c in params["children"]]
     return MethodConfig(
         name=str(_require(method, "name", "method")),
         type=str(_require(method, "type", "method")),
-        params=dict(method.get("params") or {}),
+        params=params,
         seeds=seeds,
+        tune=dict(raw.get("tune") or {}),
     )
+
+
+def _resolve_child(child: Any, base: Path) -> dict[str, Any]:
+    if isinstance(child, str):
+        loaded = load_method_config(base / child)
+        return {"name": loaded.name, "type": loaded.type, "params": loaded.params}
+    return dict(child)

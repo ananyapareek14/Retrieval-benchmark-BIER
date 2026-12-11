@@ -20,7 +20,9 @@ from retrieval_bench.config import BenchConfig, MethodConfig
 from retrieval_bench.data import load_dataset
 from retrieval_bench.metrics import evaluate
 from retrieval_bench.retrievers import build_retriever
+from retrieval_bench.retrievers.hybrid import HybridRetriever
 from retrieval_bench.timing import summarize_ms
+from retrieval_bench.tune import tune_fusion
 
 _TRACKED_PACKAGES = ("bm25s", "numpy", "torch", "sentence-transformers")
 
@@ -86,6 +88,13 @@ def run_one(
     retriever.index(data.corpus)
     index_s = time.perf_counter() - start
 
+    tuning: dict[str, Any] | None = None
+    if isinstance(retriever, HybridRetriever) and method.tune:
+        # Tune on the tune split only (guarded in tune_fusion); eval queries are untouched.
+        tune_data = load_dataset(bench.dataset, bench.dataset.tune_split, bench.cache_dir)
+        tuned = tune_fusion(retriever, tune_data, split, bench.metrics, method.tune)
+        tuning = asdict(tuned)
+
     k = bench.retrieval_k
     query_items = list(data.queries.items())
     retriever.search(dict(query_items[:1]), k)  # untimed warm-up (JIT, caches)
@@ -118,6 +127,7 @@ def run_one(
         "scores": result.scores,
         "index_time_s": index_s,
         "index_info": retriever.index_info(),
+        "tuning": tuning,
         "query_latency": summarize_ms(latencies),
         "latency_note": "one query per call after one untimed warm-up query",
     }
