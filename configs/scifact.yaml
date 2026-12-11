@@ -1,4 +1,4 @@
-dataset:
+﻿dataset:
   name: scifact
   url: https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip
   md5: 5f7d1de60b170fc8027bb7898e2efca1  # from the BEIR README
@@ -6,6 +6,7 @@ dataset:
   tune_split: train   # SciFact has no dev split; tune here, never on test
 
 cache_dir: .cache
+retrieval_k: 100   # depth returned per query (needed for Recall@100)
 metrics:
   ndcg: 10
   recall: 100

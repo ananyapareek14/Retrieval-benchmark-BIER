@@ -1,4 +1,4 @@
-dataset:
+﻿dataset:
   name: fiqa
   url: https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/fiqa.zip
   md5: 17918ed23cd04fb15047f73e6c3bd9d9  # from the BEIR README
@@ -6,6 +6,7 @@ dataset:
   tune_split: dev     # tune here, never on test
 
 cache_dir: .cache
+retrieval_k: 100   # depth returned per query (needed for Recall@100)
 metrics:
   ndcg: 10
   recall: 100

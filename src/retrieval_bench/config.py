@@ -23,6 +23,15 @@ class BenchConfig:
     dataset: DatasetConfig
     cache_dir: Path
     metrics: dict[str, int]
+    retrieval_k: int  # depth every retriever returns per query
+
+
+@dataclass(frozen=True)
+class MethodConfig:
+    name: str
+    type: str
+    params: dict[str, Any]
+    seeds: list[int]
 
 
 def _require(section: dict[str, Any], key: str, where: str) -> Any:
@@ -52,4 +61,24 @@ def load_config(path: str | Path) -> BenchConfig:
         dataset=dataset,
         cache_dir=Path(str(_require(raw, "cache_dir", str(path)))),
         metrics=metrics,
+        retrieval_k=int(_require(raw, "retrieval_k", str(path))),
+    )
+
+
+def load_method_config(path: str | Path) -> MethodConfig:
+    """Parse a configs/methods/*.yaml file."""
+    path = Path(path)
+    with path.open(encoding="utf-8") as handle:
+        raw = yaml.safe_load(handle)
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path}: expected a mapping at top level")
+    method = _require(raw, "method", str(path))
+    seeds = [int(s) for s in _require(raw, "seeds", str(path))]
+    if not seeds:
+        raise ValueError(f"{path}: 'seeds' must not be empty")
+    return MethodConfig(
+        name=str(_require(method, "name", "method")),
+        type=str(_require(method, "type", "method")),
+        params=dict(method.get("params") or {}),
+        seeds=seeds,
     )

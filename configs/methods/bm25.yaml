@@ -1,0 +1,9 @@
+method:
+  name: bm25
+  type: bm25
+  params:
+    k1: 1.5
+    b: 0.75
+    stopwords: english
+    stemmer: english
+seeds: [0]   # BM25 is deterministic: one seed
